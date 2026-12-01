@@ -1,0 +1,7 @@
+out/
+src/*/bin/
+src/*/obj/
+*.exe
+*.zip
+descarga/
+release/
