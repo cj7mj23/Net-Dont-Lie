@@ -1,23 +1,47 @@
-# Net Don't Lie (NDL)
+<p align="center"><img src="docs/icono.png" width="128" alt="Logo de Net Don't Lie"></p>
 
-Herramienta **portable** de diagnóstico y análisis de red para Windows 10/11.
-Un único `NetDontLie.exe` (~7,3 MB), sin instalación ni dependencias: usa .NET Framework 4.8,
-que ya viene con Windows. Sin empaquetadores ni ofuscadores, con datos de versión y manifiesto
-`asInvoker` (no pide administrador al arrancar).
+<h1 align="center">Net Don't Lie</h1>
+
+<p align="center">
+<b>La navaja suiza de red para Windows, en un solo .exe.</b><br>
+Escáner, ping, traza MTR, captura de paquetes, SSH/Telnet/serie y mucho más, sin instalar nada.
+</p>
+
+<p align="center">
+<a href="https://github.com/cj7mj23/Net-Dont-Lie/releases/latest"><img src="https://img.shields.io/github/v/release/cj7mj23/Net-Dont-Lie?label=descargar&color=13895c" alt="Última versión"></a>
+<a href="https://github.com/cj7mj23/Net-Dont-Lie/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/cj7mj23/Net-Dont-Lie/build.yml?label=compilaci%C3%B3n" alt="Compilación"></a>
+<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4" alt="Windows 10 y 11">
+<a href="LICENSE"><img src="https://img.shields.io/github/license/cj7mj23/Net-Dont-Lie?label=licencia" alt="Licencia MIT"></a>
+</p>
+
+## ¿Por qué Net Don't Lie?
+
+Cuando algo falla en la red, sueles acabar abriendo cinco programas distintos: un escáner de IP, WinMTR,
+PuTTY, Wireshark, `nslookup` en una consola… **NDL los reúne en una sola ventana**, con datos en vivo y sin instalación.
+
+- **Portable de verdad:** un único `NetDontLie.exe`. Cópialo a un USB y úsalo en cualquier equipo con Windows 10/11.
+- **Sin dependencias:** usa .NET Framework 4.8, que ya viene con Windows.
+- **Limpio:** sin empaquetadores, ofuscadores ni descargas ocultas. El código está aquí y GitHub compila cada versión.
+- **Sin administrador para arrancar:** solo pide permiso (UAC) cuando cambias la configuración de red.
+- **Funciona sin Internet:** la base de fabricantes de tarjetas de red viene incluida.
+- **Claro, oscuro o a tu gusto:** temas con editor de colores.
 
 ## Descarga
 
-Descarga el zip de la última versión en **[Releases](../../releases/latest)**, extráelo y abre `NetDontLie.exe`.
-Cada versión publica el SHA-256 del ejecutable para que puedas comprobar que no se ha alterado
+1. Descarga `NetDontLie-x.y.z.zip` de la **[última versión](https://github.com/cj7mj23/Net-Dont-Lie/releases/latest)**.
+2. Clic derecho en el zip → *Propiedades* → marca **Desbloquear** → *Aceptar*.
+3. Extrae y abre `NetDontLie.exe`. Si SmartScreen avisa: *Más información → Ejecutar de todas formas*.
+
+Cada versión publica el SHA-256 del ejecutable en `SHA256SUMS.txt`, para que compruebes que no se ha alterado
 (en PowerShell: `Get-FileHash NetDontLie.exe`).
 
-## Qué incluye
+## Funciones en detalle
 
 | Parte | Qué hace |
 |---|---|
-| **Panel principal** (siempre visible) | Bajada/subida en tiempo real y gráfica de 2 min (adaptador automático o a elegir), picos; latencia cada segundo a puerta de enlace, DNS, 1.1.1.1 y 8.8.8.8 (configurable) con media, pérdida y minigráfica; IP pública de salida con proveedor y ubicación (avisa si cambia); IP local, GW y DNS. |
+| **Panel principal** (siempre visible) | Bajada/subida en tiempo real y gráfica de 2 min (adaptador automático o a elegir), picos; latencia cada segundo a la puerta de enlace, al DNS y a destinos de Internet configurables con media, pérdida y minigráfica; IP pública de salida con proveedor y ubicación (avisa si cambia); IP local, GW y DNS. |
 | **Adaptadores** | Todos los adaptadores con IPv4, GW, DNS, DHCP, MAC, velocidad; detalle completo (servidor DHCP, concesión, IPv6, MTU…). Cambiar a DHCP o IP estática (con IP adicionales), puerta de enlace y DNS; renovar/liberar DHCP, vaciar caché DNS, activar/desactivar adaptador. Muestra los comandos `netsh` y pide confirmación antes de aplicar. |
-| **Escáner** | Escaneo por rangos (`192.168.1.0/24`, `192.168.1.1-254`, `10.0.0.10-10.0.0.50`, varios separados por comas; botón *Mi red*). Descubre equipos por ping y ARP (en la red local encuentra también los que no responden a ping) y obtiene **IP, MAC, fabricante** (registro OUI del IEEE incluido en el .exe, funciona sin Internet), **nombre DNS**, **nombre NetBIOS y grupo/dominio**, sistema probable por TTL y **puertos abiertos**. Perfiles de puertos (básicos, web, gestión de red, Windows, impresoras, cámaras, bases de datos, 1-1024) o personalizados (`22,80,8000-8100`). Exporta a **CSV** (Excel) e **informe HTML**. Clic derecho en un equipo: ping, traza, abrir web, SSH/Telnet, RDP, carpetas compartidas, analizar 1-1024 o todos sus puertos, copiar IP/MAC. |
+| **Escáner** | Escaneo por rangos en notación CIDR, de inicio a fin o en lista; el botón *Mi red* rellena la red de tu adaptador. Descubre equipos por ping y ARP (en la red local encuentra también los que no responden a ping) y obtiene **IP, MAC, fabricante** (registro OUI del IEEE incluido en el .exe, funciona sin Internet), **nombre DNS**, **nombre NetBIOS y grupo/dominio**, sistema probable por TTL y **puertos abiertos**. Perfiles de puertos (básicos, web, gestión de red, Windows, impresoras, cámaras, bases de datos, 1-1024) o personalizados. Exporta a **CSV** (Excel) e **informe HTML**. Clic derecho en un equipo: ping, traza, abrir web, SSH/Telnet, RDP, carpetas compartidas, analizar 1-1024 o todos sus puertos, copiar IP/MAC. |
 | **Ping** | Continuo o N paquetes; intervalo, tamaño, timeout, TTL, no fragmentar, IPv6. Mín/med/máx, pérdida, jitter y gráfica. Exporta a CSV. |
 | **Traza (MTR)** | Al estilo WinMTR: un hilo por salto, estadísticas por salto al instante (pérdida, última, mín/med/máx, desviación, jitter), detecta saltos con varias IP, gráfica del salto seleccionado, copiar como texto o CSV. Solo IPv4. |
 | **Puerto TCP (paping)** | Conexión TCP continua a host:puerto con tiempo de handshake, distingue rechazado / filtrado / inalcanzable, estadísticas y gráfica. |
@@ -31,27 +55,18 @@ En Adaptadores, clic derecho → ping o traza a la puerta de enlace.
 
 ## Primeros pasos
 
-1. Copia `NetDontLie.exe` a cualquier carpeta (escritorio, USB…) y ábrelo con doble clic.
-   - Si lo has descargado de Internet o del correo y SmartScreen avisa: *Más información → Ejecutar de todas formas*,
-     o antes *clic derecho → Propiedades → Desbloquear*. Por USB o red interna no suele avisar.
-2. **Panel principal**: en unos segundos deben moverse las cifras de ↓/↑ (abre un vídeo para verlo subir),
-   los cuatro recuadros de latencia deben ponerse en verde con su valor en ms, y debe salir tu IP pública.
-3. **Adaptadores**: selecciona tu adaptador y comprueba IP, GW y DNS. Prueba un cambio inocuo, por ejemplo
-   en un adaptador secundario o poniendo DNS 1.1.1.1 / 8.8.8.8 → *Aplicar cambios…* → confirmar → aceptar el aviso UAC.
-   Después vuelve a *DNS automáticos* y aplica de nuevo.
-4. **Ping**: `8.8.8.8`, Enter. Prueba también un destino que no responda para ver la pérdida en rojo.
-5. **Traza (MTR)**: `google.es`, Enter. Los saltos deben aparecer en 1–2 s y sus cifras actualizarse cada segundo.
-6. **Puerto TCP**: `google.es:443` (conecta, en verde) y `google.es:23` (tiempo agotado).
-7. **nslookup**: `google.com` tipo MX; luego *Comparar servidores*.
-8. **Captura**: elige tu adaptador → *Iniciar captura*, navega un poco y prueba los filtros `dns`, `tls.sni contains google`, `!arp`.
-   Selecciona un paquete HTTP o TCP → *Seguir flujo TCP*. Guarda en `.pcap` y ábrelo en Wireshark si quieres comparar.
-9. **Terminal**: *Conexión rápida* `usuario@equipo` (SSH) y acepta la huella. Conecta un cable USB‑serie: debe aparecer
-   solo en *Puertos COM detectados* (en verde). Doble clic → elige fabricante (p. ej. Aruba AOS-CX 115200) o velocidad → *Conectar* → pulsa Enter. Clic derecho en el puerto: «Conectar como Cisco/Aruba/…» directo.
-10. **Escáner**: pulsa *Mi red* → *Escanear*. Comprueba MAC, fabricante y puertos; prueba *Exportar CSV* e *Informe HTML*,
-    y clic derecho en un equipo → *Abrir en el navegador* o *Analizar puertos 1-1024*.
-11. **Apariencia**: menú *Ver → Tema* (o botón *Ajustes…* del panel) para cambiar a oscuro; *Ver → Editar tema…* (Ctrl+T) para personalizar colores.
+1. Abre `NetDontLie.exe`. El panel superior empieza a mostrar al momento el tráfico, las latencias y tu IP pública.
+2. Elige una pestaña según lo que necesites:
+   - **Adaptadores** para ver o cambiar la IP, la puerta de enlace y los DNS.
+   - **Escáner** → *Mi red* → *Escanear* para ver qué equipos hay en tu red.
+   - **Ping**, **Traza (MTR)** o **Puerto TCP** para comprobar si llegas a un equipo o servicio y dónde se pierde.
+   - **nslookup** para revisar registros DNS o comparar servidores.
+   - **Captura** para ver el tráfico paquete a paquete. Para la captura completa, instala antes [Npcap](https://npcap.com).
+   - **Terminal** para conectarte por SSH, Telnet o cable de consola (puerto serie).
+3. Casi todo tiene menú con clic derecho: desde un equipo del escáner o de una latencia puedes lanzar ping, traza, SSH, etc.
+4. *Ver → Tema* cambia a modo oscuro; *Ver → Editar tema…* (Ctrl+T) permite personalizar los colores.
 
-Si algo falla, abre una [incidencia](../../issues) con una captura de pantalla del mensaje.
+Si algo falla, abre una [incidencia](https://github.com/cj7mj23/Net-Dont-Lie/issues) con una captura de pantalla del mensaje.
 
 ## Notas
 
