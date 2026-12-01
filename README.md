@@ -80,8 +80,7 @@ Si algo falla, abre una [incidencia](https://github.com/cj7mj23/Net-Dont-Lie/iss
   Desde la barra inferior se puede reiniciar entera como administrador.
 - **Antivirus**: binario .NET normal, sin empaquetar ni ofuscar, sin descargas de código ni scripts ocultos.
   Las librerías de SSH (SSH.NET 2026.0.0 y BouncyCastle) van incrustadas tal cual como recursos del .exe y se cargan al usarse.
-  Para eliminar del todo los avisos de SmartScreen hace falta firmarlo con un certificado de firma de código
-  (se puede hacer desde Linux con `osslsigncode`).
+  Las versiones firmadas se indican en las notas de cada Release (ver *Code signing policy*).
 
 ## Compilar desde el código
 
@@ -112,6 +111,28 @@ Cada versión etiquetada (`v1.3.1`…) se compila automáticamente en GitHub Act
 - Editor de hosts y known_hosts (incluye claves de PuTTY).
 - Radar Wi‑Fi (redes, señal, canales, BSSID y roaming, diagnóstico).
 - Extras: conexiones activas por proceso, tablas ARP/rutas, calculadora de subredes, Wake‑on‑LAN, TLS, whois.
+
+## Privacidad
+
+Net Don't Lie no tiene telemetría, no recoge estadísticas de uso ni envía datos tuyos o de tu equipo a nadie.
+Solo hace estas conexiones automáticas, necesarias para el diagnóstico, y todas se pueden cambiar o desactivar:
+
+- **IP pública:** al abrirse y cada pocos minutos, una petición a `ipinfo.io` (o al servicio que elijas en *Ajustes*). Se desactiva en *Ajustes*.
+- **Latencias del panel:** ping a la puerta de enlace, a tu DNS y a los destinos configurados en *Ajustes*.
+- **Latencia de DNS:** una consulta DNS de prueba a tus servidores DNS.
+
+Todo lo demás (escaneos, pings, trazas, consultas, capturas, conexiones SSH/Telnet) solo ocurre cuando tú lo pides.
+Los ajustes y las sesiones guardadas se quedan en tu equipo; las contraseñas guardadas se cifran con DPAPI para tu usuario de Windows.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+*(Solicitud en trámite: hasta que se apruebe, los ejecutables publicados no van firmados.)*
+
+- **Autor, revisor y aprobador de cada firma:** Maverick ([@cj7mj23](https://github.com/cj7mj23)).
+- Solo se firman ejecutables compilados por GitHub Actions a partir del código de este repositorio.
+  Cada firma se aprueba a mano antes de publicar la versión.
+- Los cambios de otras personas se revisan antes de incorporarlos.
 
 ## Licencia
 

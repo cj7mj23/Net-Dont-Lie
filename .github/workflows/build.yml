@@ -1,4 +1,7 @@
 # Compila NetDontLie.exe en cada push y, al etiquetar una versión (v1.2.3), lo publica en Releases.
+# Firma con SignPath: se activa sola cuando existe la variable del repositorio SIGNPATH_ORGANIZATION_ID
+# (Settings → Secrets and variables → Actions → Variables) y el secreto SIGNPATH_API_TOKEN.
+# Mientras no existan, el paso de firma se salta y el exe se publica sin firmar.
 name: build
 
 on:
@@ -9,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   build:
@@ -22,6 +26,36 @@ jobs:
 
       - name: Compilar
         run: dotnet build src/NetDontLie -c Release -nologo -o out
+
+      - name: Subir exe sin firmar
+        id: unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetDontLie-sin-firmar
+          path: out/NetDontLie.exe
+
+      - name: Firmar con SignPath
+        if: startsWith(github.ref, 'refs/tags/v') && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'Net-Dont-Lie' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_SLUG || 'initial' }}
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed
+
+      - name: Usar el exe firmado
+        if: startsWith(github.ref, 'refs/tags/v') && vars.SIGNPATH_ORGANIZATION_ID != ''
+        shell: pwsh
+        run: |
+          $sig = Get-AuthenticodeSignature signed/NetDontLie.exe
+          if ($sig.Status -ne 'Valid') { throw "La firma no es válida: $($sig.Status)" }
+          Write-Host "Firmado por: $($sig.SignerCertificate.Subject)"
+          Copy-Item signed/NetDontLie.exe out/NetDontLie.exe -Force
 
       - name: Empaquetar
         shell: pwsh
