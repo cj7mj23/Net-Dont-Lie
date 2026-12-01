@@ -98,7 +98,7 @@ dotnet build src/NetDontLie -c Release -o out
 ```
 
 Ambos generan `out/NetDontLie.exe`. Las librerías de SSH se descargan de NuGet y se incrustan en el exe al compilar.
-El icono se regenera con `python3 tools/make_icon.py src/NetDontLie/ndl.ico` y la base de fabricantes con
+El icono se regenera con `python3 tools/make_icon.py src/NetDontLie/ndl.ico bicolor docs/icono.png` y la base de fabricantes con
 `python3 tools/update_oui.py oui.csv mam.csv oui36.csv` (CSV oficiales del registro OUI del IEEE).
 
 Cada versión etiquetada (`v1.3.1`…) se compila automáticamente en GitHub Actions y se adjunta a Releases.

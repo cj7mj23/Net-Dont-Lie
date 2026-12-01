@@ -11,8 +11,8 @@
     <Nullable>disable</Nullable>
     <RootNamespace>NetDontLie</RootNamespace>
     <AssemblyName>NetDontLie</AssemblyName>
-    <Version>1.3.1</Version>
-    <FileVersion>1.3.1.0</FileVersion>
+    <Version>1.3.2</Version>
+    <FileVersion>1.3.2.0</FileVersion>
     <Product>Net Don't Lie</Product>
     <AssemblyTitle>Net Don't Lie - diagnóstico de red</AssemblyTitle>
     <Description>Herramienta portable de diagnóstico y análisis de red</Description>
